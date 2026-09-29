@@ -26,7 +26,10 @@ export default function ProductPage() {
     return (
       <Container className="py-20 text-center">
         <h1 className="display text-3xl text-brand-green">Product not found</h1>
-        <Link href={`/${locale}/shop`} className="mt-4 inline-block text-brand-red underline">
+        <Link
+          href={`/${locale}/shop`}
+          className="mt-4 inline-block text-brand-red underline"
+        >
           {t("nav.shop")}
         </Link>
       </Container>
@@ -97,7 +100,9 @@ export default function ProductPage() {
         </div>
 
         <div className="mt-10 rounded-2xl bg-white border border-brand-gold/20 p-5 sm:p-6">
-          <h3 className="display text-lg text-brand-green mb-3">{t("product.tabDesc")}</h3>
+          <h3 className="display text-lg text-brand-green mb-3">
+            {t("product.tabDesc")}
+          </h3>
           <p className="text-sm text-ink-700 leading-7">{longDesc}</p>
         </div>
 
@@ -105,7 +110,9 @@ export default function ProductPage() {
           <h2 className="display text-2xl text-brand-green mb-6">
             {t("product.reviewsTitle")}
           </h2>
-          <p className="text-center py-8 text-ink-500 text-sm">{t("reviews.empty")}</p>
+          <p className="text-center py-8 text-ink-500 text-sm">
+            {t("reviews.empty")}
+          </p>
           {reviewSent ? (
             <div className="rounded-xl bg-brand-green/5 border border-brand-green/25 p-4 text-brand-green text-sm text-center max-w-2xl">
               {t("review.success")}
@@ -138,7 +145,9 @@ export default function ProductPage() {
         </section>
 
         <section className="mt-16">
-          <h2 className="display text-2xl text-brand-green mb-6">{t("product.related")}</h2>
+          <h2 className="display text-2xl text-brand-green mb-6">
+            {t("product.related")}
+          </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((r) => (
               <ProductCard key={r.id} p={r} locale={locale} />
