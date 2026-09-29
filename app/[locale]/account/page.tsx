@@ -35,13 +35,15 @@ export default function AccountPage() {
         <AccountTabs locale={locale} />
 
         {orders === null ? (
-          <p className="text-ink-500 text-center py-12">{t("checkout.loading")}</p>
+          <p className="text-ink-500 text-center py-12">
+            {t("checkout.loading")}
+          </p>
         ) : orders.length === 0 ? (
           <div className="text-center py-16">
             <p className="text-ink-500 mb-6">{t("account.noOrders")}</p>
             <Link
               href={`/${locale}/shop`}
-              className="inline-block rounded-full bg-brand-red text-white hover:bg-brand-redDark px-8 py-3 font-semibold hover:bg-brand-greenDeep transition"
+              className="inline-block rounded-full bg-brand-red text-white px-8 py-3 font-semibold hover:bg-brand-redDark transition"
             >
               {t("cart.continueShopping")}
             </Link>
@@ -58,15 +60,21 @@ export default function AccountPage() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <div className="text-xs text-ink-500">{t("order.orderId")}</div>
-                        <div className="font-mono font-bold text-brand-green">{o.id}</div>
+                        <div className="text-xs text-ink-500">
+                          {t("order.orderId")}
+                        </div>
+                        <div className="font-mono font-bold text-brand-green">
+                          {o.id}
+                        </div>
                       </div>
                       <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-brand-green text-brand-goldText">
                         {t("order.statusPlaced")}
                       </span>
                     </div>
                     <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-700">
-                      <span>{o.items.length} {t("account.itemsCount")}</span>
+                      <span>
+                        {o.items.length} {t("account.itemsCount")}
+                      </span>
                       <span>
                         {ship
                           ? locale === "fa"
