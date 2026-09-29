@@ -5,6 +5,12 @@
     "contact": "تماس", "cart": "سبد خرید", "account": "حساب کاربری",
     "wishlist": "علاقه‌مندی‌ها", "home": "خانه", "menu": "منو"
   },
+  "search": {
+    "open": "جستجو",
+    "close": "بستن",
+    "placeholder": "جستجوی محصولات...",
+    "noResults": "محصولی یافت نشد"
+  },
   "hero": {
     "eyebrow": "از دل خاک ایران",
     "title": "طعم اصیل ایران، در خانه شما",
@@ -86,7 +92,7 @@
     "subtotal": "جمع کل", "checkout": "تکمیل خرید", "viewCart": "مشاهده سبد",
     "remove": "حذف", "continueShopping": "ادامه خرید", "summary": "خلاصه سفارش",
     "shipping": "هزینه ارسال", "shippingCalculated": "در مرحله بعد محاسبه می‌شود",
-    "total": "مبلغ نهایی"
+    "total": "مبلغ نهایی", "size": "اندازه"
   },
   "checkout": {
     "title": "تکمیل خرید", "address": "اطلاعات ارسال",
