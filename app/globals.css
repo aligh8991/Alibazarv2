@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Deep forest green */
+  --brand-green: #16301F;
+  --brand-green-deep: #0F2419;
+  --brand-green-soft: #22492F;
+  /* Warm ivory */
+  --brand-cream: #FBF8F1;
+  --brand-cream-dark: #F1EAD9;
+  /* Muted antique gold */
+  --brand-gold: #B08D3C;
+  --brand-gold-dark: #8A6A1F;
+  --brand-gold-light: #C9A84A;
+  /* Burgundy accent only */
+  --brand-red: #7A1F26;
+  --brand-red-dark: #5C171C;
+  --ink: #1A1A1A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background: var(--brand-cream);
+    color: var(--ink);
+    font-feature-settings: "ss01", "cv01";
+    padding-bottom: 68px; /* bottom nav */
+  }
+
+  /* Persian body */
+  [dir="rtl"] body {
+    font-family: var(--font-fa), "Vazirmatn", system-ui, sans-serif;
+  }
+
+  /* English body */
+  [dir="ltr"] body {
+    font-family: var(--font-sans), "Inter", system-ui, sans-serif;
+  }
+
+  /* Headings — Vazirmatn heavy for FA, Cormorant for EN. Nastaliq only for logo. */
+  .display {
+    font-family: var(--font-fa-display), "Vazirmatn", serif;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+
+  [dir="ltr"] .display {
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+  }
+
+  /* Logo may optionally use Nastaliq */
+  .logo-script {
+    font-family: "Gulzar", var(--font-fa), serif;
+    font-weight: 400;
+  }
+
+  /* Focus ring — gold, do not force border-radius */
+  :focus-visible {
+    outline: 2px solid var(--brand-gold);
+    outline-offset: 2px;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: absolute;
+    inset-inline-start: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem 1.25rem;
+    background: var(--brand-green);
+    color: var(--brand-cream);
+    border-radius: 0 0 0.5rem 0;
+  }
+  .skip-link:focus {
+    inset-inline-start: 0;
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl border border-brand-gold/30 bg-white text-sm
+           text-ink-900 placeholder:text-ink-500
+           focus:border-brand-gold focus:ring-0 outline-none transition duration-200;
+  }
+
+  /* Card surface */
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-brand-gold/15;
+  }
+}
