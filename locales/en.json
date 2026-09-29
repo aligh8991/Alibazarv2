@@ -5,6 +5,12 @@
     "contact": "Contact", "cart": "Cart", "account": "Account",
     "wishlist": "Wishlist", "home": "Home", "menu": "Menu"
   },
+  "search": {
+    "open": "Search",
+    "close": "Close",
+    "placeholder": "Search products...",
+    "noResults": "No products found"
+  },
   "hero": {
     "eyebrow": "FROM THE SOIL OF IRAN",
     "title": "Authentic Persian flavors, delivered home",
@@ -86,7 +92,7 @@
     "subtotal": "Subtotal", "checkout": "Go to checkout", "viewCart": "View cart",
     "remove": "Remove", "continueShopping": "Continue shopping", "summary": "Order summary",
     "shipping": "Shipping", "shippingCalculated": "Calculated at next step",
-    "total": "Total"
+    "total": "Total", "size": "Size"
   },
   "checkout": {
     "title": "Checkout", "address": "Shipping address",
