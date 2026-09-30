@@ -1,5 +1,4 @@
 "use client";
-import { formatVariantLabel } from "@/lib/products";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -8,6 +7,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AccountTabs } from "@/components/account/AccountTabs";
 import { useT } from "@/components/i18n/LanguageProvider";
 import { formatToman } from "@/lib/format";
+import { formatVariantLabel } from "@/lib/formatVariant";
 import { getOrderById } from "@/lib/orders/storage";
 import { shippingMethods } from "@/lib/orders/shipping";
 import type { Order } from "@/lib/orders/types";
@@ -120,7 +120,7 @@ export default function OrderDetailPage() {
                       {locale === "fa" ? item.nameFa : item.nameEn}
                     </div>
                     <div className="text-xs text-ink-500 mt-0.5">
-                      {formatVariantLabel(item.productId, item.variantLabel, locale)} × {item.quantity}
+                      {formatVariantLabel(item.variantLabel, locale)} × {item.quantity}
                     </div>
                   </div>
                   <div className="font-medium whitespace-nowrap">
