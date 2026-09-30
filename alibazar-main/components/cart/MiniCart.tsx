@@ -4,15 +4,22 @@ import { useEffect } from "react";
 import { useCart } from "@/lib/cart/CartProvider";
 import { useT } from "@/components/i18n/LanguageProvider";
 import { formatToman } from "@/lib/format";
-import { formatVariantLabel } from "@/lib/products";
-import { FreeShippingBar } from "@/components/ui/FreeShippingBar";
-import type { Locale } from "@/lib/types";
+import { formatVariantLabel } from "@/lib/formatVariant";
+import { products } from "@/data/products";
+import type { Locale, Product, ProductVariant } from "@/lib/types";
+
+const FREE_SHIPPING_THRESHOLD = 2_000_000;
+
+interface ResolvedItem {
+  product: Product;
+  variant: ProductVariant;
+  quantity: number;
+}
 
 export function MiniCart({ locale }: { locale: Locale }) {
   const t = useT();
   const cart = useCart();
 
-  // Lock body scroll while drawer is open
   useEffect(() => {
     document.body.style.overflow = cart.isOpen ? "hidden" : "";
     return () => {
@@ -20,7 +27,6 @@ export function MiniCart({ locale }: { locale: Locale }) {
     };
   }, [cart.isOpen]);
 
-  // Close on Escape
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") cart.closeCart();
@@ -30,6 +36,20 @@ export function MiniCart({ locale }: { locale: Locale }) {
   }, [cart]);
 
   if (!cart.isOpen) return null;
+
+  const resolved: ResolvedItem[] = cart.items
+    .map((item) => {
+      const product = products.find((p) => p.id === item.productId);
+      if (!product) return null;
+      const variant = product.variants.find((v) => v.label === item.variantLabel);
+      if (!variant) return null;
+      return { product, variant, quantity: item.quantity };
+    })
+    .filter((x): x is ResolvedItem => x !== null);
+
+  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - cart.subtotal);
+  const progress = Math.min(100, (cart.subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+  const freeUnlocked = remaining === 0;
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true">
@@ -54,7 +74,34 @@ export function MiniCart({ locale }: { locale: Locale }) {
           </button>
         </header>
 
-        {cart.items.length === 0 ? (
+        {resolved.length > 0 && (
+          <div className="px-5 py-3 border-b border-brand-gold/10 bg-brand-creamDark/40">
+            <p className="text-xs text-center mb-2">
+              {freeUnlocked ? (
+                <span className="text-brand-green font-medium">
+                  {t("cart_progress.active")}
+                </span>
+              ) : (
+                <span className="text-ink-700">
+                  {t("cart_progress.remaining").replace(
+                    "{amount}",
+                    formatToman(remaining, locale, t("product.toman"))
+                  )}
+                </span>
+              )}
+            </p>
+            <div className="h-1 rounded-full bg-brand-gold/20 overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all duration-300 ${
+                  freeUnlocked ? "bg-brand-green" : "bg-brand-gold"
+                }`}
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+        )}
+
+        {resolved.length === 0 ? (
           <div className="flex-1 grid place-items-center px-5 text-center">
             <div>
               <div className="mx-auto w-16 h-16 grid place-items-center rounded-full bg-brand-creamDark text-brand-green mb-4">
@@ -70,29 +117,31 @@ export function MiniCart({ locale }: { locale: Locale }) {
           </div>
         ) : (
           <ul className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-            {cart.items.map((item) => {
-              const name = locale === "fa" ? item.nameFa : item.nameEn;
+            {resolved.map(({ product, variant, quantity }) => {
+              const name = locale === "fa" ? product.nameFa : product.nameEn;
               return (
                 <li
-                  key={`${item.productId}-${formatVariantLabel(item.productId, item.variantLabel, locale)}`}
+                  key={`${product.id}-${variant.label}`}
                   className="flex gap-3 pb-4 border-b border-brand-gold/10 last:border-0"
                 >
                   <div className="w-16 h-16 rounded-xl bg-brand-creamDark pattern-bg shrink-0" />
                   <div className="flex-1 min-w-0">
                     <Link
-                      href={`/${locale}/product/${item.slug}`}
+                      href={`/${locale}/product/${product.slug}`}
                       onClick={cart.closeCart}
                       className="text-sm font-medium text-ink-900 line-clamp-2 hover:text-brand-green"
                     >
                       {name}
                     </Link>
-                    <p className="mt-0.5 text-xs text-ink-500">{formatVariantLabel(item.productId, item.variantLabel, locale)}</p>
+                    <p className="mt-0.5 text-xs text-ink-500">
+                      {t("cart.size")}: {formatVariantLabel(variant.label, locale)}
+                    </p>
 
                     <div className="mt-2 flex items-center justify-between">
                       <div className="inline-flex items-center rounded-full border border-brand-gold/30">
                         <button
                           onClick={() =>
-                            cart.updateQty(item.productId, item.variantLabel, item.quantity - 1)
+                            cart.updateQty(product.id, variant.label, quantity - 1)
                           }
                           className="w-7 h-7 grid place-items-center text-brand-green hover:bg-brand-creamDark rounded-l-full"
                           aria-label="-"
@@ -100,11 +149,11 @@ export function MiniCart({ locale }: { locale: Locale }) {
                           −
                         </button>
                         <span className="w-8 text-center text-xs font-medium">
-                          {item.quantity}
+                          {quantity}
                         </span>
                         <button
                           onClick={() =>
-                            cart.updateQty(item.productId, item.variantLabel, item.quantity + 1)
+                            cart.updateQty(product.id, variant.label, quantity + 1)
                           }
                           className="w-7 h-7 grid place-items-center text-brand-green hover:bg-brand-creamDark rounded-r-full"
                           aria-label="+"
@@ -114,13 +163,17 @@ export function MiniCart({ locale }: { locale: Locale }) {
                       </div>
 
                       <div className="text-sm font-bold text-brand-red">
-                        {formatToman(item.priceToman * item.quantity, locale, t("product.toman"))}
+                        {formatToman(
+                          variant.priceToman * quantity,
+                          locale,
+                          t("product.toman")
+                        )}
                       </div>
                     </div>
                   </div>
 
                   <button
-                    onClick={() => cart.remove(item.productId, item.variantLabel)}
+                    onClick={() => cart.remove(product.id, variant.label)}
                     aria-label={t("cart.remove")}
                     className="self-start p-1 text-ink-300 hover:text-brand-red"
                   >
@@ -134,7 +187,7 @@ export function MiniCart({ locale }: { locale: Locale }) {
           </ul>
         )}
 
-        {cart.items.length > 0 && (
+        {resolved.length > 0 && (
           <footer className="border-t border-brand-gold/20 p-5 space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-ink-500">{t("cart.subtotal")}</span>
@@ -142,19 +195,10 @@ export function MiniCart({ locale }: { locale: Locale }) {
                 {formatToman(cart.subtotal, locale, t("product.toman"))}
               </span>
             </div>
-            <FreeShippingBar
-              subtotal={cart.subtotal}
-              locale={locale}
-              tomanLabel={t("product.toman")}
-              freeLabel={locale === "fa" ? "ارسال رایگان" : "Free shipping"}
-              remainingLabel={(amt) =>
-                locale === "fa" ? `${amt} تا ارسال رایگان` : `${amt} to free shipping`
-              }
-            />
             <Link
               href={`/${locale}/checkout`}
               onClick={cart.closeCart}
-              className="block w-full text-center rounded-full bg-brand-red text-white hover:bg-brand-redDark py-3.5 font-semibold transition"
+              className="block w-full text-center rounded-full bg-brand-red text-white py-3.5 font-semibold hover:bg-brand-redDark transition"
             >
               {t("cart.checkout")}
             </Link>
