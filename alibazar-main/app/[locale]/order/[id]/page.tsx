@@ -1,5 +1,5 @@
-import { formatVariantLabel } from "@/lib/products";
 "use client";
+import { formatVariantLabel } from "@/lib/products";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Link from "next/link";
