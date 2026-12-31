@@ -1,5 +1,10 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Palette A — “Saffron Estate” (AliBazar design system)
+ * 60% cream surfaces · 30% forest green chrome · 10% gold + CTA red
+ * Gold = accents only (never large fills). One CTA red for buy actions.
+ */
 const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
@@ -10,24 +15,28 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          red: "#8B1A1A",
-          redDark: "#6E1414",
-          green: "#16301F",
+          /* CTA — single buy color */
+          red: "#A33B2C",
+          redDark: "#8B2E22",
+          /* Forest family */
+          green: "#1A3D2E",
           greenDeep: "#0F2419",
-          greenSoft: "#22492F",
-          cream: "#FAF6EF",
-          creamDark: "#F1EAD9",
-          gold: "#C9A227",
-          goldText: "#D9B84A",
-          goldLight: "#E2C766",
-          goldDark: "#A8841A",
+          greenSoft: "#2F5C45",
+          /* Warm neutrals */
+          cream: "#F7F1E6",
+          creamDark: "#EDE4D4",
+          /* Gold — accents only */
+          gold: "#C4A35A",
+          goldText: "#E8D5A3",
+          goldLight: "#D4BC7A",
+          goldDark: "#A68B3D",
         },
         ink: {
-          900: "#1A1A1A",
-          700: "#3D3D3D",
-          500: "#6B6B6B",
-          300: "#B8B8B8",
-          100: "#EDEDED",
+          900: "#1C1917",
+          700: "#3F3A36",
+          500: "#6B6560",
+          300: "#B0A99F",
+          100: "#EDE8E0",
         },
       },
       fontFamily: {
