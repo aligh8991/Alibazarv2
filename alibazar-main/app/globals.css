@@ -4,16 +4,16 @@
 
 :root {
   /* Original AliBazar palette */
-  --brand-red: #8B1A1A;
-  --brand-red-dark: #6E1414;
-  --brand-green: #16301F;
+  --brand-red: #A33B2C;
+  --brand-red-dark: #8B2E22;
+  --brand-green: #1A3D2E;
   --brand-green-deep: #0F2419;
-  --brand-green-soft: #22492F;
-  --brand-cream: #FAF6EF;
-  --brand-cream-dark: #F1EAD9;
-  --brand-gold: #C9A227;
-  --brand-gold-text: #D9B84A;
-  --ink: #1A1A1A;
+  --brand-green-soft: #2F5C45;
+  --brand-cream: #F7F1E6;
+  --brand-cream-dark: #EDE4D4;
+  --brand-gold: #C4A35A;
+  --brand-gold-text: #E8D5A3;
+  --ink: #1C1917;
 }
 
 @layer base {
