@@ -7,6 +7,7 @@ import { ReviewForm } from "@/components/home/ReviewForm";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { WhyAliBazar } from "@/components/home/WhyAliBazar";
 import { TrustStrip } from "@/components/home/TrustStrip";
+import { FeaturedStrip } from "@/components/home/FeaturedStrip";
 import { categories } from "@/data/categories";
 import { articles } from "@/data/journal";
 import { getAllProducts } from "@/lib/products";
@@ -53,8 +54,28 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {t("hero.ctaSecondary")}
             </ButtonLink>
           </div>
+          <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/75">
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-goldText" />
+              {t("home.heroTrust1")}
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-goldText" />
+              {t("home.heroTrust2")}
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-goldText" />
+              {t("home.heroTrust3")}
+            </li>
+          </ul>
         </Container>
       </section>
+
+      <FeaturedStrip
+        products={bestSellers.length ? bestSellers : products.slice(0, 6)}
+        locale={locale}
+        tomanLabel={t("product.toman")}
+      />
 
       <section className="py-16">
         <Container>
@@ -69,7 +90,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <Link
                 key={c.slug}
                 href={`/${locale}/category/${c.slug}`}
-                className="group flex flex-col rounded-2xl bg-white border border-brand-gold/15 overflow-hidden hover:border-brand-gold hover:shadow-card transition"
+                className="group flex flex-col rounded-2xl bg-white border border-brand-gold/15 overflow-hidden hover:border-brand-gold hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200"
               >
                 <div className="relative aspect-[4/3] bg-brand-creamDark overflow-hidden">
                   {c.image ? (
