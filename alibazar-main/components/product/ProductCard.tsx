@@ -28,21 +28,35 @@ export function ProductCard({ p, locale }: { p: Product; locale: Locale }) {
         ? t("product.lowStock")
         : t("product.outOfStock");
 
+  const effectiveBadge =
+    p.badge ??
+    (p.isBestSeller ? "bestseller" : p.isNew ? "new" : undefined);
+
   const badgeLabel =
-    p.badge === "sale"
+    effectiveBadge === "sale"
       ? t("product.sale")
-      : p.badge === "new"
+      : effectiveBadge === "new"
         ? t("product.new")
-        : p.badge === "premium"
+        : effectiveBadge === "premium"
           ? t("product.premium")
-          : null;
+          : effectiveBadge === "bestseller"
+            ? t("product.bestseller")
+            : null;
+
+  const badgeTone =
+    effectiveBadge === "premium"
+      ? "gold"
+      : effectiveBadge === "new"
+        ? "green"
+        : effectiveBadge === "bestseller"
+          ? "gold"
+          : "red";
 
   const price = minPrice(p);
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (stock === "out") return;
-    // Open size picker (Amazon-style) instead of adding default unit
     setSheetOpen(true);
   };
 
@@ -53,9 +67,8 @@ export function ProductCard({ p, locale }: { p: Product; locale: Locale }) {
   };
 
   return (
-    <article className="group flex flex-col rounded-2xl bg-white border border-brand-gold/15 shadow-card hover:shadow-soft transition-all duration-200 overflow-hidden">
-      {/* Image / pattern area — Link only the visual */}
-      <div className="relative aspect-square bg-gradient-to-br from-brand-cream to-brand-creamDark">
+    <article className="group flex flex-col rounded-2xl bg-white border border-brand-gold/15 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+      <div className="relative aspect-square bg-gradient-to-br from-brand-cream to-brand-creamDark overflow-hidden">
         <Link
           href={`/${locale}/product/${p.slug}`}
           className="absolute inset-0 grid place-items-center focus-visible:outline-none"
@@ -66,7 +79,7 @@ export function ProductCard({ p, locale }: { p: Product; locale: Locale }) {
               src={p.images[0]}
               alt={name}
               className="absolute inset-0"
-              imgClassName="transition duration-300 group-hover:scale-[1.03]"
+              imgClassName="transition duration-500 ease-out group-hover:scale-[1.06]"
             />
           ) : (
             <div className="flex flex-col items-center gap-2 text-brand-green/30">
@@ -78,22 +91,15 @@ export function ProductCard({ p, locale }: { p: Product; locale: Locale }) {
 
         {badgeLabel && (
           <div className="absolute top-3 start-3 z-10 pointer-events-none">
-            <Badge
-              tone={
-                p.badge === "premium" ? "gold" : p.badge === "new" ? "green" : "red"
-              }
-            >
-              {badgeLabel}
-            </Badge>
+            <Badge tone={badgeTone as "gold" | "green" | "red"}>{badgeLabel}</Badge>
           </div>
         )}
 
-        {/* Wishlist — outside Link */}
         <button
           type="button"
           aria-label={t("product.wishlistAdd")}
           onClick={handleWish}
-          className="absolute top-2.5 end-2.5 z-10 w-11 h-11 grid place-items-center rounded-full bg-white/90 backdrop-blur border border-brand-gold/30 hover:bg-white transition duration-200"
+          className="absolute top-2.5 end-2.5 z-10 w-11 h-11 grid place-items-center rounded-full bg-white/90 backdrop-blur border border-brand-gold/30 hover:bg-white active:scale-95 transition duration-200"
         >
           <svg
             width="16"
@@ -111,12 +117,11 @@ export function ProductCard({ p, locale }: { p: Product; locale: Locale }) {
           </svg>
         </button>
 
-        {/* Quick-add — outside Link, primary green */}
         <button
           type="button"
           onClick={handleAdd}
           disabled={stock === "out"}
-          className={`absolute bottom-2.5 inset-x-2.5 z-10 min-h-[44px] py-2.5 rounded-full text-xs font-semibold transition duration-200
+          className={`absolute bottom-2.5 inset-x-2.5 z-10 min-h-[44px] py-2.5 rounded-full text-xs font-semibold transition duration-200 active:scale-[0.98]
             opacity-100 md:opacity-0 md:group-hover:opacity-100
             ${added ? "bg-brand-green text-white" : "bg-brand-red text-white hover:bg-brand-redDark"}
             disabled:opacity-40 disabled:cursor-not-allowed`}
@@ -126,15 +131,14 @@ export function ProductCard({ p, locale }: { p: Product; locale: Locale }) {
       </div>
 
       <div className="p-3.5 sm:p-4 flex flex-col flex-1 gap-0.5">
-        {/* Stars only when reviews exist */}
-        {p.reviewCount > 0 && (
-          <div className="flex items-center gap-1.5 text-xs text-ink-500">
-            <StarRating value={p.rating} />
-            <span>({p.reviewCount})</span>
-          </div>
-        )}
-        <Link href={`/${locale}/product/${p.slug}`} className="mt-2 block">
-          <h3 className="font-medium text-ink-900 text-[13px] sm:text-sm leading-snug line-clamp-2 min-h-[2.6rem] hover:text-brand-green transition-colors duration-150">
+        <div className="flex items-center gap-1.5 text-xs text-ink-500 min-h-[1.25rem]">
+          <StarRating value={p.reviewCount > 0 ? p.rating : 0} />
+          <span className="tabular-nums">
+            {p.reviewCount > 0 ? `(${p.reviewCount})` : locale === "fa" ? "(جدید)" : "(new)"}
+          </span>
+        </div>
+        <Link href={`/${locale}/product/${p.slug}`} className="mt-1.5 block">
+          <h3 className="font-medium text-ink-900 text-[13px] sm:text-sm leading-snug line-clamp-2 min-h-[2.6rem] group-hover:text-brand-green transition-colors duration-150">
             {name}
           </h3>
         </Link>
@@ -142,21 +146,26 @@ export function ProductCard({ p, locale }: { p: Product; locale: Locale }) {
           {p.variants.slice(0, 3).map((v) => (
             <span
               key={v.label}
-              className="text-[10px] px-2 py-0.5 rounded-full bg-brand-creamDark text-ink-700"
+              className="text-[10px] px-2 py-0.5 rounded-full bg-brand-creamDark text-ink-700 border border-brand-gold/10"
             >
               {locale === "fa" ? v.labelFa : v.labelEn}
             </span>
           ))}
         </div>
-        <div className="mt-auto pt-3 flex items-end justify-between">
+        <div className="mt-auto pt-3 flex items-end justify-between gap-2">
           <div>
             <div className="text-[11px] text-ink-500">{t("product.from")}</div>
-            <div className="text-base font-bold text-brand-green">
+            <div className="text-base font-bold text-brand-green tabular-nums">
               {formatToman(price, locale, t("product.toman"))}
+            </div>
+            <div className="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-[10px] text-ink-500">
+              <span>{t("product.trustShip")}</span>
+              <span className="text-brand-gold/60">·</span>
+              <span>{t("product.trustQuality")}</span>
             </div>
           </div>
           <span
-            className={`text-[11px] font-medium ${
+            className={`text-[11px] font-medium shrink-0 ${
               stock === "in"
                 ? "text-brand-green"
                 : stock === "low"
