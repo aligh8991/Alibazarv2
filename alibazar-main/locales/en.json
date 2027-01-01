@@ -89,7 +89,10 @@
     "knotDensity": "Knot density",
     "certificate": "Certificate",
     "reviewsTitle": "Customer reviews",
-    "related": "Related products"
+    "related": "Customers also viewed",
+    "bestseller": "Best seller",
+    "trustShip": "Fast shipping",
+    "trustQuality": "Quality promise"
   },
   "shop": {
     "title": "Shop",
@@ -399,5 +402,10 @@
   "common": {
     "viewAll": "View all",
     "backToTop": "Back to top"
+  },
+  "home": {
+    "heroTrust1": "Ships across Iran",
+    "heroTrust2": "Secure checkout",
+    "heroTrust3": "Real support"
   }
 }

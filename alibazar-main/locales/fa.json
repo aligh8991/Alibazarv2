@@ -89,7 +89,10 @@
     "knotDensity": "تراکم گره",
     "certificate": "گواهی اصالت",
     "reviewsTitle": "نظر مشتریان",
-    "related": "محصولات مرتبط"
+    "related": "مشتریان این را هم دیده‌اند",
+    "bestseller": "پرفروش",
+    "trustShip": "ارسال سریع",
+    "trustQuality": "تضمین کیفیت"
   },
   "shop": {
     "title": "فروشگاه",
@@ -407,5 +410,10 @@
   "common": {
     "viewAll": "مشاهده همه",
     "backToTop": "بازگشت به بالا"
+  },
+  "home": {
+    "heroTrust1": "ارسال به سراسر ایران",
+    "heroTrust2": "پرداخت امن",
+    "heroTrust3": "پشتیبانی واقعی"
   }
 }
