@@ -24,7 +24,7 @@ export function FreeShippingBar({
   const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
 
   return (
-    <div className="rounded-xl bg-brand-creamDark/80 border border-brand-gold/20 p-3 sm:p-4">
+    <div className="rounded-xl bg-gradient-to-l from-brand-creamDark to-white border border-brand-gold/30 p-3 sm:p-4 shadow-soft">
       <div className="flex items-center justify-between gap-2 text-xs sm:text-sm mb-2">
         <span className="font-medium text-brand-green">
           {free ? freeLabel : remainingLabel(formatToman(remaining, locale, tomanLabel))}
@@ -35,7 +35,7 @@ export function FreeShippingBar({
           </span>
         )}
       </div>
-      <div className="h-2 rounded-full bg-white overflow-hidden border border-brand-gold/15">
+      <div className="h-2.5 rounded-full bg-white overflow-hidden border border-brand-gold/20">
         <div
           className={`h-full rounded-full transition-all duration-300 ease-out ${
             free ? "bg-brand-green" : "bg-brand-gold"

@@ -15,7 +15,7 @@ type Variant = "primary" | "secondary" | "tertiary" | "destructive" | "gold" | "
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 " +
+  "inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 active:scale-[0.98] " +
   "disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 " +
   "focus-visible:outline-offset-2 focus-visible:outline-brand-gold";
 
