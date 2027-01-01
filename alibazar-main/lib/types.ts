@@ -16,7 +16,7 @@ export type CategorySlug =
   | "gifts";
 
 export type StockStatus = "in" | "low" | "out";
-export type BadgeKind = "sale" | "new" | "premium";
+export type BadgeKind = "sale" | "new" | "premium" | "bestseller";
 
 export interface Category {
   slug: CategorySlug;
